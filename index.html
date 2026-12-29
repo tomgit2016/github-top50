@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Top 50: a yearly report</title>
+<meta name="description" content="Yearly reports on the most starred, most forked and fastest-rising repositories on GitHub.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#17213d;--mut:#566080;--line:#d6dcea;--wash:#eef2fa;--fk:#3b63e6;--link:#1f45c4}
+@media(prefers-color-scheme:dark){:root{--bg:#141b31;--ink:#e9edf8;--mut:#a5afcb;--line:#333e61;--wash:#1f294a;--fk:#7f9dff;--link:#a3b8ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next","Segoe UI Variable Text","Segoe UI",Ubuntu,Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+header,main,footer{max-width:1120px;margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
+h1,h2{font-family:"Avenir Next Condensed","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;font-weight:700}
+header{padding-top:clamp(36px,7vw,80px);padding-bottom:clamp(30px,5vw,56px)}
+h1{font-size:clamp(2.5rem,6.6vw,4.9rem);line-height:1;letter-spacing:-.015em;margin:0 0 .4em;max-width:16ch;text-wrap:balance}
+header p{font-size:1.25rem;line-height:1.45;max-width:60ch;margin:0}
+.year{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:0 40px;border-top:2px solid var(--ink);padding-block:28px 48px}
+.year h2{font-size:clamp(3.4rem,8vw,5.6rem);line-height:.9;margin:0;font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:0;padding:0}
+li+li{border-top:1px solid var(--line)}
+li a{display:block;color:inherit;text-decoration:none;padding:18px 16px;margin-inline:-16px}
+li:first-child a{margin-top:-14px}
+li a:hover{background:var(--wash)}
+li strong{display:block;font-size:1.28rem;line-height:1.3;color:var(--link);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+li span{display:block;max-width:64ch;margin-top:.35em}
+li small{display:block;color:var(--mut);font-size:.88rem;margin-top:.45em}
+footer{border-top:1px solid var(--line);padding-block:28px 60px;color:var(--mut);font-size:.95rem}
+footer p{max-width:72ch;margin:0}
+:focus-visible{outline:3px solid var(--fk);outline-offset:2px}
+@media(max-width:700px){.year{grid-template-columns:1fr;gap:26px}}
+</style>
+</head>
+<body>
+<header>
+<h1>GitHub’s top 50, year by year</h1>
+<p>Each year’s most popular open-source projects: what they are, where to find them and why people like them.</p>
+</header>
+
+<main>
+<!-- ADD A NEW YEAR HERE: copy the whole 2026 <section>, paste it just below this
+     comment, then change the year, links, titles and descriptions. Newest year first. -->
+
+<section class="year" aria-labelledby="y2026">
+<h2 id="y2026">2026</h2>
+<ul>
+<li><a href="github-top-50-2026-growth.html">
+<strong>GitHub’s fastest-rising repositories of 2026</strong>
+<span>The 50 repositories that gained the most stars this year, and the 50 most forked among the year’s 100 biggest star gainers.</span>
+<small>English. Data from 29 December 2026.</small>
+</a></li>
+<li><a href="github-top-50-2026.html">
+<strong>GitHub’s 50 most starred and 50 most forked repositories</strong>
+<span>The all-time leaders as they stood at the end of 2026, with a chart comparing stars and forks.</span>
+<small>English. Data from 29 December 2026.</small>
+</a></li>
+<li><a href="%E7%9B%98%E7%82%B9%202026%20%E5%B9%B4%20GitHub%20%E6%9C%80%E7%81%AB%E7%9A%84%2050%20%E5%A4%A7%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE.html" hreflang="zh-CN">
+<strong lang="zh-CN">盘点 2026 年 GitHub 最火的 50 大开源项目</strong>
+<span>A searchable index of 50 popular projects from a video by <span lang="zh-CN" style="display:inline">技术爬爬虾</span> TechShrimp, with links to each project and its moment in the video.</span>
+<small>Chinese. Based on a YouTube video.</small>
+</a></li>
+</ul>
+</section>
+
+</main>
+
+<footer><p>Star and fork counts change daily, so each report is a snapshot from the date shown. This is an independent project and isn’t affiliated with GitHub.</p></footer>
+</body>
+</html>

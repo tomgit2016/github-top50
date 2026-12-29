@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026年 GitHub 最火的 50 大开源项目 - 视频索引与仓库导航</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --card-hover: #1f242c;
+      --border: #30363d;
+      --text-main: #e6edf3;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-hover: #79c0ff;
+      --tag-bg: rgba(56, 139, 253, 0.15);
+      --green: #3fb950;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 20px 28px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 720px;
+      margin: 0 auto 18px;
+    }
+
+    .video-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #21262d;
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .video-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .controls {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-main);
+      border-color: #8b949e;
+    }
+
+    .filter-btn.active {
+      background: var(--tag-bg);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .stats {
+      max-width: 1200px;
+      margin: 0 auto 14px;
+      padding: 0 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, border-color 0.15s, background-color 0.15s;
+    }
+
+    .card:hover {
+      background: var(--card-hover);
+      border-color: #484f58;
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .rank-badge {
+      background: #21262d;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .rank-top3 {
+      background: rgba(210, 153, 34, 0.15);
+      color: #e3b341;
+      border-color: rgba(210, 153, 34, 0.4);
+    }
+
+    .category-tag {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: #0d1117;
+      padding: 2px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+
+    .btn-github {
+      background: #238636;
+      color: #ffffff;
+    }
+
+    .btn-github:hover {
+      background: #2ea043;
+    }
+
+    .btn-time {
+      background: #21262d;
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .btn-time:hover {
+      border-color: var(--accent);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>盘点 2026 年 GitHub 最火的 50 大开源项目</h1>
+    <p>整理自 UP 主「技术爬爬虾 TechShrimp」视频，支持按关键词搜索、分类筛选、一键跳转视频对应时间点及 GitHub 仓库。</p>
+    <a class="video-link" href="https://www.youtube.com/watch?v=9k1MED1xb6k" target="_blank" rel="noopener">
+      ▶ 观看原 YouTube 视频 (42:45)
+    </a>
+  </header>
+
+  <div class="controls">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="搜索项目名称、排名（如 15）或关键词（如 Agent、Skills、设计）..." />
+    </div>
+    <div class="filters" id="categoryFilters">
+      <button class="filter-btn active" data-cat="all">全部 (50)</button>
+      <button class="filter-btn" data-cat="agent">AI Agent 与编程工具</button>
+      <button class="filter-btn" data-cat="skills">Agent Skills 与规范</button>
+      <button class="filter-btn" data-cat="design">UI / 设计与前端</button>
+      <button class="filter-btn" data-cat="media">音视频与多模态</button>
+      <button class="filter-btn" data-cat="data">爬虫、数据与基础设施</button>
+      <button class="filter-btn" data-cat="awesome">资源汇总与学习</button>
+    </div>
+  </div>
+
+  <div class="stats" id="statsBar">正在显示全部 50 个项目</div>
+
+  <main class="grid" id="projectGrid"></main>
+
+  <script>
+    const VIDEO_ID = "9k1MED1xb6k";
+
+    const projects = [
+      { rank: 1, name: "REA (Reverse Engineering Assistant)", time: "00:36", sec: 36, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/search?q=REA+github+2026&type=repositories", desc: "年度登顶项目，结合 AI 自动化执行逆向工程与代码分析的辅助工具。" },
+      { rank: 2, name: "OpenClaw", time: "02:03", sec: 123, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/openclaw/openclaw", desc: "现象级开源 AI Agent 自动化助手框架，支持本地系统操控与多平台工作流联动。" },
+      { rank: 3, name: "Matt Pocock 的 Skills", time: "03:17", sec: 197, cat: "skills", catName: "Agent Skills 与规范", repo: "https://github.com/mattpocock", desc: "TypeScript 知名布道师 Matt Pocock 开源的高质量 AI 编程技能（Skills）与提示词工程库。" },
+      { rank: 4, name: "Superpowers", time: "05:32", sec: 332, cat: "skills", catName: "Agent Skills 与规范", repo: "https://github.com/obra/superpowers", desc: "为 Claude Code 等编程 Agent 注入系统化软件工程工作流（TDD、规划、代码审查）的技能包。" },
+      { rank: 5, name: "ECC (Everything Claude Code)", time: "07:16", sec: 436, cat: "skills", catName: "Agent Skills 与规范", repo: "https://github.com/affaan-m/everything-claude-code", desc: "覆盖 Claude Code 全生态配置、Hooks、子代理与最佳实践的完整工具集。" },
+      { rank: 6, name: "DeepSeek Harness", time: "08:35", sec: 515, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/search?q=DeepSeek+Harness&type=repositories", desc: "围绕 DeepSeek 模型打造的 Agent 编排、评测与自动化任务运行框架。" },
+      { rank: 7, name: "Hermes Agent", time: "09:58", sec: 598, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/NousResearch/hermes-agent", desc: "Nous Research 推出的开源智能体框架，擅长复杂推理与工具调用。" },
+      { rank: 8, name: "Karpathy Skills", time: "12:10", sec: 730, cat: "skills", catName: "Agent Skills 与规范", repo: "https://github.com/karpathy", desc: "Andrej Karpathy 分享的极简 AI 编码与研究工作流规范和指令集。" },
+      { rank: 9, name: "Ponytail", time: "12:51", sec: 771, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/search?q=Ponytail+agent&type=repositories", desc: "轻量化桌面/开发辅助 AI Agent 工具，提升日常开发迭代效率。" },
+      { rank: 10, name: "Orca", time: "13:34", sec: 814, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/search?q=Orca+ai+agent&type=repositories", desc: "视频 14:00 处重点演示的多智能体协作与自动化调度框架。" },
+      { rank: 11, name: "Claw Code", time: "16:45", sec: 1005, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/search?q=Claw+Code&type=repositories", desc: "面向终端与本地开发环境的开源 AI 编程助手，融合 OpenClaw 生态能力。" },
+      { rank: 12, name: "OpenCode", time: "17:29", sec: 1049, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/sst/opencode", desc: "开源终端 AI 编程代理，支持多模型切换、LSP 集成与灵活的 TUI 交互界面。" },
+      { rank: 13, name: "Anthropic Skills", time: "18:22", sec: 1102, cat: "skills", catName: "Agent Skills 与规范", repo: "https://github.com/anthropics/skills", desc: "Anthropic 官方发布的 Agent Skills 标准示例与文档、办公自动化技能库。" },
+      { rank: 14, name: "Agency Agents", time: "19:10", sec: 1150, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/msitarzewski/agency-agents", desc: "模拟完整软件外包/产品团队角色的多 Agent 协同框架。" },
+      { rank: 15, name: "UI UX Pro Max", time: "19:51", sec: 1191, cat: "design", catName: "UI / 设计与前端", repo: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill", desc: "内置海量设计系统、配色方案与字体规范的 AI UI/UX 设计增强技能。" },
+      { rank: 16, name: "Graphify", time: "21:39", sec: 1299, cat: "data", catName: "爬虫、数据与基础设施", repo: "https://github.com/search?q=Graphify+knowledge+graph&type=repositories", desc: "将代码库与非结构化文档自动构建为可视化知识图谱的工具。" },
+      { rank: 17, name: "CC Switch", time: "23:27", sec: 1407, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/farion1231/cc-switch", desc: "一键管理并切换 Claude Code 等工具的多套 API 供应商、密钥与模型配置。" },
+      { rank: 18, name: "Firecrawl", time: "24:52", sec: 1492, cat: "data", catName: "爬虫、数据与基础设施", repo: "https://github.com/mendableai/firecrawl", desc: "将任意网站高效抓取并转换为大模型友好的干净 Markdown 或结构化数据的爬虫引擎。" },
+      { rank: 19, name: "awesome-design-md", time: "26:28", sec: 1588, cat: "design", catName: "UI / 设计与前端", repo: "https://github.com/search?q=awesome-design-md&type=repositories", desc: "汇总各大知名产品设计规范的 DESIGN.md 集合，让 AI 直接复刻顶级视觉风格。" },
+      { rank: 20, name: "gstack", time: "27:24", sec: 1644, cat: "skills", catName: "Agent Skills 与规范", repo: "https://github.com/garrytan/gstack", desc: "YC 总裁 Garry Tan 开源的 AI 研发全栈角色指令集（CEO/设计/工程/QA 视角）。" },
+      { rank: 21, name: "Awesome", time: "28:18", sec: 1698, cat: "awesome", catName: "资源汇总与学习", repo: "https://github.com/sindresorhus/awesome", desc: "GitHub 史上最具影响力的各类技术与资源精选清单总索引。" },
+      { rank: 22, name: "VoiceStudio", time: "28:47", sec: 1727, cat: "media", catName: "音视频与多模态", repo: "https://github.com/search?q=VoiceStudio+tts&type=repositories", desc: "开源语音合成、声音克隆与多角色音频制作工作台。" },
+      { rank: 23, name: "Taste Skill", time: "30:13", sec: 1813, cat: "design", catName: "UI / 设计与前端", repo: "https://github.com/search?q=taste-skill&type=repositories", desc: "提升 AI 生成前端页面审美“品味”的专用 Skill，告别千篇一律的模板感。" },
+      { rank: 24, name: "Impeccable", time: "30:51", sec: 1851, cat: "design", catName: "UI / 设计与前端", repo: "https://github.com/pbakaus/impeccable", desc: "专注消除“AI 味”界面、打磨前端交互细节与排版的 AI 设计技能包。" },
+      { rank: 25, name: "Caveman", time: "31:41", sec: 1901, cat: "skills", catName: "Agent Skills 与规范", repo: "https://github.com/JuliusBrussee/caveman", desc: "让大模型用“原始人”般极度精简的电报体输出，大幅节省 Token 消耗与响应时间。" },
+      { rank: 26, name: "Pi", time: "32:22", sec: 1942, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/badlogic/pi-mono", desc: "极简高扩展性的开源编程 Agent 核心引擎（也是 OpenClaw 等项目的底层基石）。" },
+      { rank: 27, name: "Build Your Own X", time: "33:13", sec: 1993, cat: "awesome", catName: "资源汇总与学习", repo: "https://github.com/codecrafters-io/build-your-own-x", desc: "经典硬核编程教程合集，手把手教你从零实现数据库、编译器、Docker 等核心轮子。" },
+      { rank: 28, name: "Addy Osmani 的 Agent Skills", time: "33:38", sec: 2018, cat: "skills", catName: "Agent Skills 与规范", repo: "https://github.com/addyosmani/agent-skills", desc: "Google Chrome 工程负责人 Addy Osmani 沉淀的 Web 性能优化与工程规范 Skills。" },
+      { rank: 29, name: "public-apis", time: "34:01", sec: 2041, cat: "awesome", catName: "资源汇总与学习", repo: "https://github.com/public-apis/public-apis", desc: "海量免费公开 API 接口分类目录，开发者与 AI Agent 调用外部数据的宝库。" },
+      { rank: 30, name: "Paperclip", time: "34:38", sec: 2078, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/paperclipai/paperclip", desc: "面向多智能体公司化运营的开源编排与任务看板系统。" },
+      { rank: 31, name: "Agent Reach", time: "35:05", sec: 2105, cat: "data", catName: "爬虫、数据与基础设施", repo: "https://github.com/Panniantong/Agent-Reach", desc: "一键打通推特、Reddit、YouTube、小红书等全网平台信息读取的 Agent 联网工具箱。" },
+      { rank: 32, name: "MarkItDown", time: "35:32", sec: 2132, cat: "data", catName: "爬虫、数据与基础设施", repo: "https://github.com/microsoft/markitdown", desc: "微软开源的多格式文件（PDF、Word、Excel、PPT、音频等）一键转 Markdown 工具。" },
+      { rank: 33, name: "Claude-Mem", time: "36:08", sec: 2168, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/thedotmack/claude-mem", desc: "为 Claude Code 提供跨会话持久化记忆压缩与自动上下文检索的插件。" },
+      { rank: 34, name: "Archify", time: "36:36", sec: 2200, cat: "design", catName: "UI / 设计与前端", repo: "https://github.com/search?q=Archify+architecture&type=repositories", desc: "自动分析代码结构并生成高颜值软件架构图与文档的工具。" },
+      { rank: 35, name: "Open Design", time: "37:19", sec: 2239, cat: "design", catName: "UI / 设计与前端", repo: "https://github.com/search?q=Open+Design+ai&type=repositories", desc: "开源 AI 协同设计与原型生成平台。" },
+      { rank: 36, name: "HyperFrames", time: "37:53", sec: 2273, cat: "media", catName: "音视频与多模态", repo: "https://github.com/search?q=HyperFrames+video&type=repositories", desc: "用代码与 AI 驱动的高性能动态视频/动画渲染框架。" },
+      { rank: 37, name: "Claude Code", time: "38:23", sec: 2303, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/anthropics/claude-code", desc: "Anthropic 官方推出的命令行 Agent 编程工具，深刻改变了 2026 年软件开发范式。" },
+      { rank: 38, name: "T3 Code", time: "38:35", sec: 2315, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/t3-oss", desc: "T3 生态推出的现代化轻量级 AI 编码客户端与开发工具。" },
+      { rank: 39, name: "RuView", time: "39:02", sec: 2342, cat: "data", catName: "爬虫、数据与基础设施", repo: "https://github.com/search?q=RuView&type=repositories", desc: "高性能数据与实时信号可视化/分析工具。" },
+      { rank: 40, name: "MoneyPrinterTurbo", time: "39:20", sec: 2360, cat: "media", catName: "音视频与多模态", repo: "https://github.com/harry0703/MoneyPrinterTurbo", desc: "只需输入一个主题关键词，全自动生成文案、配音、字幕与高清短视频的爆款工具。" },
+      { rank: 41, name: "autoresearch", time: "39:33", sec: 2373, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/karpathy/autoresearch", desc: "Karpathy 开源的自动化 AI 科研实验框架，让 Agent 自主修改代码、跑训练并迭代指标。" },
+      { rank: 42, name: "Scrapling", time: "39:53", sec: 2393, cat: "data", catName: "爬虫、数据与基础设施", repo: "https://github.com/D4Vinci/Scrapling", desc: "自适应反爬机制、支持智能元素追踪的现代 Python 高速网页抓取库。" },
+      { rank: 43, name: "TradingAgents", time: "40:11", sec: 2411, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/TauricResearch/TradingAgents", desc: "模拟真实交易公司多角色（基本面、情绪面、风控、交易员）协作的金融多智能体框架。" },
+      { rank: 44, name: "Spec Kit", time: "40:28", sec: 2428, cat: "skills", catName: "Agent Skills 与规范", repo: "https://github.com/github/spec-kit", desc: "GitHub 官方开源的规格驱动开发（Spec-Driven Development）工具包。" },
+      { rank: 45, name: "Understand Anything", time: "40:46", sec: 2446, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/search?q=Understand+Anything+codebase&type=repositories", desc: "将复杂大型开源代码库快速拆解为交互式图谱与通俗导读的 AI 助手。" },
+      { rank: 46, name: "Odysseus", time: "41:04", sec: 2464, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/search?q=Odysseus+agent&type=repositories", desc: "支持长周期自主探索与复杂浏览器/系统任务的智能体项目。" },
+      { rank: 47, name: "World Monitor", time: "41:25", sec: 2485, cat: "data", catName: "爬虫、数据与基础设施", repo: "https://github.com/koala73/worldmonitor", desc: "开源全球实时情报与新闻事件聚合监控大屏，整合多源地理与实时动态数据。" },
+      { rank: 48, name: "OmniRoute", time: "41:42", sec: 2502, cat: "data", catName: "爬虫、数据与基础设施", repo: "https://github.com/search?q=OmniRoute+llm&type=repositories", desc: "多模型 API 智能路由、负载均衡与配额统一分发网关。" },
+      { rank: 49, name: "RTK (Rust Token Killer)", time: "42:02", sec: 2522, cat: "agent", catName: "AI Agent 与编程工具", repo: "https://github.com/rtk-ai/rtk", desc: "使用 Rust 编写的 CLI 代理过滤工具，在命令输出传给 LLM 前压缩冗余信息，最高节省 80%+ Token。" },
+      { rank: 50, name: "OpenMontage", time: "42:22", sec: 2542, cat: "media", catName: "音视频与多模态", repo: "https://github.com/search?q=OpenMontage&type=repositories", desc: "开源 AI 自动化视频剪辑、分镜编排与后期合成引擎。" }
+    ];
+
+    const grid = document.getElementById("projectGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const statsBar = document.getElementById("statsBar");
+
+    let currentCategory = "all";
+    let currentQuery = "";
+
+    function renderCards() {
+      const q = currentQuery.trim().toLowerCase();
+      const filtered = projects.filter(p => {
+        const matchCat = currentCategory === "all" || p.cat === currentCategory;
+        const matchQuery =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.catName.toLowerCase().includes(q) ||
+          String(p.rank) === q ||
+          `#${p.rank}` === q;
+        return matchCat && matchQuery;
+      });
+
+      statsBar.textContent = `当前显示 ${filtered.length} / ${projects.length} 个项目`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">没有找到匹配的项目，请尝试更换关键词或清除筛选条件。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(p => {
+          const isTop3 = p.rank <= 3;
+          const ytUrl = `https://www.youtube.com/watch?v=${VIDEO_ID}&t=${p.sec}s`;
+          return `
+            <article class="card">
+              <div>
+                <div class="card-header">
+                  <span class="rank-badge ${isTop3 ? "rank-top3" : ""}">第 ${p.rank} 名</span>
+                  <span class="category-tag">${p.catName}</span>
+                </div>
+                <h2 class="project-title">${p.name}</h2>
+                <p class="project-desc">${p.desc}</p>
+              </div>
+              <div class="card-footer">
+                <a class="btn-link btn-time" href="${ytUrl}" target="_blank" rel="noopener" title="从视频 ${p.time} 处开始播放">
+                  ⏱ ${p.time} 演示
+                </a>
+                <a class="btn-link btn-github" href="${p.repo}" target="_blank" rel="noopener">
+                  GitHub 仓库 ↗
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    searchInput.addEventListener("input", e => {
+      currentQuery = e.target.value;
+      renderCards();
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.cat;
+        renderCards();
+      });
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
